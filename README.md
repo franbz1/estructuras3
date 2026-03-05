@@ -1,0 +1,5 @@
+Sistema de procesamiento de transacciones registradas, con motor secuencial y soporte asíncrono. Las transacciones se definen por tipos (por ejemplo tipo 1: descontar, validar, acreditar) y se encolan; el motor las ejecuta paso a paso, mantiene una pila de compensaciones y, ante fallo en cualquier paso, hace rollback en orden inverso de forma determinista. Las transacciones fallidas se guardan en un buffer circular de tamaño fijo en memoria para auditoría. La arquitectura usa colas para la gestión de transacciones y de pasos, pilas para el rollback y un registro de tipos desacoplado para incorporar nuevos flujos sin tocar el núcleo. Incluye una interfaz gráfica (tkinter) para encolar transacciones con parámetros y latencia, procesar en background y ver en tiempo real la cola pendiente, la transacción en curso y la última completada, además del historial de fallidas. Todo está implementado en Python puro con POO y estructuras de datos propias, sin persistencia ni idempotencia por el momento.
+
+https://github.com/user-attachments/assets/b93a14e8-0e11-4a3d-b276-4c8eaaf3b2aa
+
+repo: https://github.com/franbz1/estructuras3
